@@ -140,6 +140,77 @@ export class ConfigVariables {
   WORKSPACE_SCHEMA_DDL_LOCKED = false;
 
   @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'Enable Supabase OAuth sign-in for linked members',
+    type: ConfigVariableType.BOOLEAN,
+    isEnvOnly: true,
+  })
+  @IsOptional()
+  AUTH_SUPABASE_OIDC_ENABLED = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'Hosted Supabase Auth issuer ending in /auth/v1',
+    type: ConfigVariableType.STRING,
+    isEnvOnly: true,
+  })
+  @IsOptional()
+  @IsString()
+  AUTH_SUPABASE_OIDC_ISSUER: string | undefined;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'Supabase confidential OAuth client ID',
+    type: ConfigVariableType.STRING,
+    isEnvOnly: true,
+  })
+  @IsOptional()
+  @IsString()
+  AUTH_SUPABASE_OIDC_CLIENT_ID: string | undefined;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'Supabase confidential OAuth client secret',
+    type: ConfigVariableType.STRING,
+    isEnvOnly: true,
+    isSensitive: true,
+  })
+  @IsOptional()
+  @IsString()
+  AUTH_SUPABASE_OIDC_CLIENT_SECRET: string | undefined;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'Twenty workspace allowed to use Supabase sign-in',
+    type: ConfigVariableType.STRING,
+    isEnvOnly: true,
+  })
+  @IsOptional()
+  @IsString()
+  AUTH_SUPABASE_OIDC_WORKSPACE_ID: string | undefined;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'JSON mapping of Supabase user UUIDs to Twenty user UUIDs',
+    type: ConfigVariableType.STRING,
+    isEnvOnly: true,
+    isSensitive: true,
+  })
+  @IsOptional()
+  @IsString()
+  AUTH_SUPABASE_OIDC_USER_LINKS: string | undefined;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    description: 'Expected algorithm for Supabase ID tokens',
+    type: ConfigVariableType.STRING,
+    isEnvOnly: true,
+  })
+  @IsOptional()
+  @IsIn(['ES256', 'RS256'])
+  AUTH_SUPABASE_OIDC_SIGNING_ALGORITHM: 'ES256' | 'RS256' = 'ES256';
+
+  @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.TOKENS_DURATION,
     description: 'Duration for which the email verification token is valid',
     type: ConfigVariableType.STRING,

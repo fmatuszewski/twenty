@@ -1,5 +1,6 @@
 import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboardingContentContainer';
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
+import { SignInUpWithSupabase } from '@/auth/sign-in-up/components/internal/SignInUpWithSupabase';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
 import { SignInUpWithSso } from '@/auth/sign-in-up/components/internal/SignInUpWithSso';
@@ -10,6 +11,7 @@ import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
 import { SignInUpStep } from '@/auth/states/signInUpStepState';
 import { workspaceAuthBypassProvidersState } from '@/workspace/states/workspaceAuthBypassProvidersState';
 import { workspaceAuthProvidersState } from '@/workspace/states/workspaceAuthProvidersState';
+import { authProvidersState } from '@/client-config/states/authProvidersState';
 import { Trans } from '@lingui/react/macro';
 import { FormProvider } from 'react-hook-form';
 import { Separator } from 'twenty-ui/primitives/layout';
@@ -18,6 +20,7 @@ import { themeCssVariables } from 'twenty-ui/theme';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 
 export const SignInUpWorkspaceScopeForm = () => {
+  const authProviders = useAtomStateValue(authProvidersState);
   const workspaceAuthProviders = useAtomStateValue(workspaceAuthProvidersState);
   const workspaceAuthBypassProviders = useAtomStateValue(
     workspaceAuthBypassProvidersState,
@@ -45,6 +48,9 @@ export const SignInUpWorkspaceScopeForm = () => {
   return (
     <>
       <StyledOnboardingContentContainer>
+        {authProviders.supabaseOidc &&
+          signInUpStep === SignInUpStep.Init &&
+          !shouldUseBypass && <SignInUpWithSupabase />}
         {providers.google && <SignInUpWithGoogle action="join-workspace" />}
 
         {providers.microsoft && (

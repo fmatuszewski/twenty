@@ -342,6 +342,8 @@ export class ClientConfigMaintenanceMode {
 
 @ObjectType()
 export class ClientConfig {
+  supabaseOidcEnabled?: boolean;
+
   @Field(() => String, { nullable: true })
   appVersion?: string;
 

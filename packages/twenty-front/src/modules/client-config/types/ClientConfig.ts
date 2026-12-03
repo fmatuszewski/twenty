@@ -16,6 +16,7 @@ import { type OnboardingConfig } from '@/client-config/types/OnboardingConfig';
 
 export type ClientConfig = {
   appVersion?: string;
+  supabaseOidcEnabled?: boolean;
   aiModels: Array<ClientAiModelConfig>;
   aiEvaluationModels: Array<ClientAiEvaluationModelConfig>;
   aiModelTiers: Array<ClientAiModelTierConfig>;

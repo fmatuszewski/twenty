@@ -18,6 +18,8 @@ import { MicrosoftAPIsAuthController } from 'src/engine/core-modules/auth/contro
 import { MicrosoftAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-auth.controller';
 import { OAuthPropagatorController } from 'src/engine/core-modules/auth/controllers/oauth-propagator.controller';
 import { SsoAuthController } from 'src/engine/core-modules/auth/controllers/sso-auth.controller';
+import { SupabaseOidcController } from 'src/engine/core-modules/auth/supabase-oidc/supabase-oidc.controller';
+import { SupabaseOidcService } from 'src/engine/core-modules/auth/supabase-oidc/supabase-oidc.service';
 import { AuthSsoService } from 'src/engine/core-modules/auth/services/auth-sso.service';
 import { ConnectedAccountOAuthService } from 'src/engine/core-modules/auth/services/connected-account-oauth.service';
 import { CreateCalendarChannelService } from 'src/engine/core-modules/auth/services/create-calendar-channel.service';
@@ -136,6 +138,7 @@ import { AuthService } from './services/auth.service';
     MicrosoftAPIsAuthController,
     OAuthPropagatorController,
     SsoAuthController,
+    SupabaseOidcController,
     ConnectionProviderOAuthController,
     ConnectionProviderCustomController,
   ],
@@ -159,6 +162,7 @@ import { AuthService } from './services/auth.service';
     UpdateConnectedAccountOnReconnectService,
     TransientTokenService,
     AuthSsoService,
+    SupabaseOidcService,
   ],
   exports: [
     TokenModule,
