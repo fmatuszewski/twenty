@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
+import { getSupabaseOidcConfiguration } from 'src/engine/core-modules/auth/supabase-oidc/get-supabase-oidc-configuration';
+
 import { isNonEmptyString } from '@sniptt/guards';
 import { isDefined } from 'twenty-shared/utils';
 
@@ -185,6 +187,9 @@ export class ClientConfigService {
 
     const clientConfig: ClientConfig = {
       appVersion: this.twentyConfigService.get('APP_VERSION'),
+      supabaseOidcEnabled: Boolean(
+        getSupabaseOidcConfiguration(this.twentyConfigService),
+      ),
       billing: {
         isBillingEnabled,
         billingUrl: this.twentyConfigService.get('BILLING_PLAN_REQUIRED_LINK'),

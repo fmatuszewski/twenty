@@ -10,6 +10,7 @@ import { Button } from 'twenty-ui/primitives/input';
 
 import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboardingContentContainer';
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
+import { SignInUpWithSupabase } from '@/auth/sign-in-up/components/internal/SignInUpWithSupabase';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
 import { useHandleResetPassword } from '@/auth/sign-in-up/hooks/useHandleResetPassword';
@@ -237,6 +238,9 @@ export const SignInUpGlobalScopeForm = () => {
       )}
       {signInUpStep !== SignInUpStep.WorkspaceSelection && (
         <StyledOnboardingContentContainer>
+          {authProviders.supabaseOidc && signInUpStep === SignInUpStep.Init && (
+            <SignInUpWithSupabase />
+          )}
           {authProviders.google && (
             <SignInUpWithGoogle
               action="list-available-workspaces"

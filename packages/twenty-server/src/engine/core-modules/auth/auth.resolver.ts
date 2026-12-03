@@ -472,7 +472,7 @@ export class AuthResolver {
     @Args('origin') origin: string,
     @Context() context: { req: Request },
   ): Promise<AuthTokens> {
-    const loginTokenPayload = await this.loginTokenService.verifyLoginToken(
+    const loginTokenPayload = await this.validateAndDecodeLoginToken(
       twoFactorAuthenticationVerificationInput.loginToken,
     );
 
@@ -518,7 +518,7 @@ export class AuthResolver {
     @Args('origin') origin: string,
     @Context() context: { req: Request },
   ): Promise<TwoFactorAuthenticationRecoveryCodeRedemptionDTO> {
-    const loginTokenPayload = await this.loginTokenService.verifyLoginToken(
+    const loginTokenPayload = await this.validateAndDecodeLoginToken(
       recoveryCodeVerificationInput.loginToken,
     );
 
@@ -972,7 +972,22 @@ export class AuthResolver {
   private async validateAndDecodeLoginToken(
     loginToken: string,
   ): Promise<LoginTokenJwtPayload> {
-    return await this.loginTokenService.verifyLoginToken(loginToken);
+    const payload = await this.loginTokenService.verifyLoginToken(loginToken);
+
+    if (payload.authProvider === AuthProviderEnum.Supabase) {
+      const linkedUser = payload.linkedUserId
+        ? await this.userService.findUserByIdOrThrow(payload.linkedUserId)
+        : undefined;
+
+      if (linkedUser?.email !== payload.sub) {
+        throw new AuthException(
+          'Linked user no longer matches the login request',
+          AuthExceptionCode.UNAUTHENTICATED,
+        );
+      }
+    }
+
+    return payload;
   }
 
   private async validateWorkspaceAccess(

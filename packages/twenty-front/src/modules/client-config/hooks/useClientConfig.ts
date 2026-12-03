@@ -187,6 +187,7 @@ export const useClientConfig = (): UseClientConfigResult => {
           password: clientConfig.authProviders.password,
           magicLink: false,
           sso: clientConfig.authProviders.sso,
+          supabaseOidc: clientConfig.supabaseOidcEnabled === true,
         });
         setAiModels(clientConfig.aiModels ?? []);
         setAiEvaluationModels(clientConfig.aiEvaluationModels ?? []);
